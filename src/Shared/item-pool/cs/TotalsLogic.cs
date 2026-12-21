@@ -1,4 +1,4 @@
-// Library copy of shared/item-pool 1.0.0. Do not edit: see src/Shared/item-pool/VERSION.
+// Library copy of shared/item-pool 1.0.1. Do not edit: see src/Shared/item-pool/VERSION.
 using System;
 using System.Collections.Generic;
 

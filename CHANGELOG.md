@@ -6,9 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-22
+
 ### Changed
 
 - A setting takes effect while you play, with no game restart: at once in an in-game config manager, or after an edit of the config file at the next save load or when you open Settings.
+
+### Fixed
+
+- A buff tooltip shows the marked parts of the buff text in green and red, as the game's own tooltip does. Since the Survival Log 1.2 update they showed as raw `<pos>` and `<neg>` tags.
+- The Well-Fed tooltip shows its interaction speed as a bonus: "+11.1%". Survival Log 1.2 made Well-Fed shorten each action, and Stats UI showed "-10%" as a penalty.
+- The cures in a debuff tooltip follow a pickup into a stack that you already carry. Since the Survival Log 1.2 update they kept the count from before the pickup until the next other item change.
 
 ## [1.1.0] - 2026-10-25
 

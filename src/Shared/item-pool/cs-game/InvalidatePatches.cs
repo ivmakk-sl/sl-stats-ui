@@ -1,4 +1,4 @@
-// Library copy of shared/item-pool 1.0.0. Do not edit: see src/Shared/item-pool/VERSION.
+// Library copy of shared/item-pool 1.0.1. Do not edit: see src/Shared/item-pool/VERSION.
 using GameCore.HotUpdate.Battle.Logic;
 using HarmonyLib;
 
@@ -19,6 +19,9 @@ namespace SlShared.ItemPool
     //
     // - AddItemToOwnerCache: an item enters a container, so a gain and the second half of a move.
     // - IncreaseItemCount: a stack grows in place.
+    // - UpdateOwnerBagWeight: a stack grows in place on a pickup. From game 1.2.24613, ItemManager.TryAddItemToBag fills
+    //   the stacks that are there itself (ItemCount += n), with no IncreaseItemCount, then calls this method with the
+    //   owner and the count added. Its other callers add or take an item that the hooks here see already.
     // - DetachItemFromOwnerCaches: an item leaves every container. Its callers are RemoveItem, ForceRemoveItem, and
     //   CostItem, so it carries a removal and a use that takes the whole stack.
     // - CostItem: a use, whether it takes the whole stack or part of it. This is the one the player sees when a
@@ -58,6 +61,16 @@ namespace SlShared.ItemPool
         private static void Postfix(ItemData item, int delta)
         {
             ItemPool.MarkDirty("IncreaseItemCount +" + delta, item, item == null ? 0 : item.OwnerId);
+        }
+    }
+
+    [HarmonyPatch(typeof(ItemManager), "UpdateOwnerBagWeight")]
+    internal static class InvalidateOnUpdateOwnerBagWeight
+    {
+        [HarmonyPostfix]
+        private static void Postfix(long ownerId, int itemCount)
+        {
+            ItemPool.MarkDirty("UpdateOwnerBagWeight " + itemCount, null, ownerId);
         }
     }
 

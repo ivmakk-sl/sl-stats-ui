@@ -352,3 +352,18 @@ test('the label has the muted tone, a line with no item at home is dimmed, and t
   assert.match(text, /\.stui-tip-cure-none\s*\{[^}]*opacity:/);
   assert.match(text, /\.stui-tip-cure-icon\s*\{[^}]*width:/);
 });
+
+test('the text of the game shows its <pos> and <neg> parts in the colors of the game, as its safeHtml does', async (t) => {
+  const d = data();
+  d.buffs[0].desc = 'Rest <pos>heals 5 HP</pos>, <neg>hunger -2</neg>, a <x>tag</x>, a lone </pos>end <pos>a <neg>b</neg></pos>.';
+  const { core } = await hud(t, d);
+  const vim = badgesOf(core, 1)[0];
+
+  over(core, vim);
+
+  const desc = tipOf(vim).querySelector('.stui-tip-desc');
+  // A pair that holds another tag is no pair: each tag of it goes, as in safeHtml.
+  assert.equal(desc.textContent, 'Rest heals 5 HP, hunger -2, a <x>tag</x>, a lone end a b.');
+  const parts = [...desc.querySelectorAll('span')].map((s: Win) => s.className + ':' + s.textContent);
+  assert.deepEqual(parts, ['txt-pos:heals 5 HP', 'txt-neg:hunger -2', 'txt-neg:b']);
+});

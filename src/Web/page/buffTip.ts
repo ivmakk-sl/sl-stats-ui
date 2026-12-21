@@ -41,6 +41,22 @@ function el(doc: Document, tag: string, cls: string, text?: string): HTMLElement
   return node;
 }
 
+// The <pos> and <neg> parts of a text of the game (game 1.2.24311 and later) as the game's safeHtml (webui-core.js)
+// draws them: a pair with no other such tag inside is a span with the class txt-pos or txt-neg, which the CSS of the
+// game colors, and each other such tag goes. The rest stays text, so no markup of the text reaches the page.
+const PAIR = /<(pos|neg)>((?:(?!<\/?(?:pos|neg)>)[\s\S])*)<\/\1>/gi;
+const LONE = /<\/?(?:pos|neg)>/gi;
+
+function richText(doc: Document, node: HTMLElement, text: string): void {
+  let at = 0;
+  for (const m of text.matchAll(PAIR)) {
+    if (m.index! > at) node.appendChild(doc.createTextNode(text.slice(at, m.index).replace(LONE, '')));
+    node.appendChild(el(doc, 'span', 'txt-' + m[1].toLowerCase(), m[2]));
+    at = m.index! + m[0].length;
+  }
+  if (at < text.length) node.appendChild(doc.createTextNode(text.slice(at).replace(LONE, '')));
+}
+
 function build(doc: Document, match: BadgeMatch, data: PageData, now: number | null): HTMLElement {
   const e = match.entry;
   const tip = el(doc, 'div', 'stui-buff-tip');
@@ -71,7 +87,11 @@ function build(doc: Document, match: BadgeMatch, data: PageData, now: number | n
     }
     tip.appendChild(lines);
   }
-  if (e.desc) tip.appendChild(el(doc, 'div', 'stui-tip-desc', e.desc));
+  if (e.desc) {
+    const desc = el(doc, 'div', 'stui-tip-desc');
+    richText(doc, desc, e.desc);
+    tip.appendChild(desc);
+  }
   const cures = buildCures(doc, e.good ? undefined : cureLists(data, e.id), data);
   if (cures) tip.appendChild(cures);
   return tip;

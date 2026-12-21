@@ -227,14 +227,16 @@ public class EffectLinesTests
         EffectLines.FromTree(tree, fields, 1, buffEffect ?? (id => null)).Select(Text).ToArray();
 
     [Fact]
+    // The value of game 1.2.24613: FurnitureInteractSpeed_Ratio is a part of the action time (ActionComponent.PlayAction:
+    // During x max(0.1, 1 + sum)), so -0.1 is a speed of 1 / 0.9.
     public void Well_Fed_shows_its_natural_changes_and_the_interaction_speed()
     {
         Assert.Equal(new[]
         {
-            ("Morale natural gain", "+20%"), ("Stamina natural gain", "+20%"), ("Satiety natural loss", "+30%"), ("Interaction speed", "+10%"),
+            ("Morale natural gain", "+20%"), ("Stamina natural gain", "+20%"), ("Satiety natural loss", "+30%"), ("Interaction speed", "+11.1%"),
         }, Tree("Buff/Buff_1300_Satiated", new Dictionary<string, double>
         {
-            ["FloatValue0"] = 0.300000012, ["FloatValue1"] = 0.200000003, ["FloatValue2"] = 0.200000003, ["FloatValue3"] = 0.100000001,
+            ["FloatValue0"] = 0.300000012, ["FloatValue1"] = 0.200000003, ["FloatValue2"] = 0.200000003, ["FloatValue3"] = -0.100000001,
         }));
     }
 
@@ -395,7 +397,8 @@ public class EffectLinesTests
     [InlineData(EffectLines.Kind.Max, -10, true)]
     [InlineData(EffectLines.Kind.Food, -0.25, true)]
     [InlineData(EffectLines.Kind.Speed, -0.2, true)]
-    [InlineData(EffectLines.Kind.InteractSpeed, 0.1, false)]
+    [InlineData(EffectLines.Kind.InteractSpeed, -0.1, false)]
+    [InlineData(EffectLines.Kind.InteractSpeed, 0.1, true)]
     [InlineData(EffectLines.Kind.EndBuff, 0, false)]
     public void A_line_is_a_penalty_when_it_takes_a_stat_or_adds_to_a_loss(EffectLines.Kind kind, double amount, bool bad)
     {

@@ -1,8 +1,8 @@
 # Library copy of shared/item-pool. Do not edit it: edit shared/item-pool/, then run tools/shared-sync.ps1 -Mod StatsUI -Lib item-pool.
 name=item-pool
-version=1.0.0
-sha256 cs-game/InvalidatePatches.cs 413fbcaecde4eb79f0b3c3540f2680143ce40d5d81776d2fc6d337512577264a
-sha256 cs-game/ItemPool.cs 85e22733dea23bbceb4c9cc19eff30c5ffcde33e1e252825da3fc88f462e6d31
-sha256 cs-game/Pool.cs 44ac8230639ba18e141f05ab74a3445ff8d7f5d0cdc4a763d75a0c7b6e866c4f
-sha256 cs/TotalsLogic.cs 932379819eadeab2dc456880ece0353ecfe151ff1b302ae551e15498a5f55e4d
-sha256 cs/TotalsStore.cs 0ac19a6594a60b28ad62d1b82a07d6cceadae24746d48be2b329eefbc508a2c6
+version=1.0.1
+sha256 cs-game/InvalidatePatches.cs bb31297240a5a4f695bb3548add89c7a9b7c4702bb9b44ec91179702e44e138f
+sha256 cs-game/ItemPool.cs 1fbb4d06c71ee7935e6f207d72371a57b0c5a14f523e0dbf03b47bb6a918a1dc
+sha256 cs-game/Pool.cs 6f02bdc0117a5e3b8d7e244445ec692d6929490082a069f2a2d8728c15e58503
+sha256 cs/TotalsLogic.cs a67e2489bfff18a061577aa7bcf4e775f86ca9ab8d46119e7af632e8e025715c
+sha256 cs/TotalsStore.cs 5b3a22b8ea9fb733815aa57e8899435341203f47c9fdd85a96ddd6bed5586717

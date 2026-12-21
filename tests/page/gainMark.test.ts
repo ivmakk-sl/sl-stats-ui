@@ -46,7 +46,8 @@ test('the mark stays after the game draws the row again with a new value', async
   rows[1].value = 0.3;
   rows[1].barValue = '30/100';
   await postAttr(core, rows);
-  await wait(core, 30);
+  // Game 1.2.24613 rolls the number of the row to its new value (ATTR_FX_MERGE_MS 120 ms, then 360 ms in CoreUI1).
+  await wait(core, 600);
 
   const morale = nameBox(core, 1);
   assert.equal(morale.querySelectorAll('.stui-mark').length, 1);

@@ -42,8 +42,7 @@ The Well-Fed line uses the game's threshold. Carried weight is rounded up to one
 ## Install
 
 1. Install the [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12) (if no other mods were installed before, start the game once so BepInEx finishes setup, then quit).
-2. Extract this mod's zip into the game folder (the folder with the game .exe). The DLL lands in `BepInEx\plugins`. Full path example:
-   `C:\Program Files (x86)\Steam\steamapps\common\Survival Log\BepInEx\plugins\StatsUI.dll`
+2. Extract this mod's zip into the game folder (the folder with the game .exe). The DLL lands in `BepInEx\plugins`. Full path example: `C:\Program Files (x86)\Steam\steamapps\common\Survival Log\BepInEx\plugins\StatsUI.dll`
 
 ## Uninstall
 
@@ -55,7 +54,7 @@ To change mod settings, edit `BepInEx\config\com.ivmakk.survivallog.statsui.cfg`
 
 ## Troubleshooting
 
-Tested on Survival Log 1.1.19611 (Steam build `26157732`) with BepInEx `6.0.0-be.788`.
+Tested on Survival Log 1.2.24613 (Steam build `27567359`) with BepInEx `6.0.0-be.788`.
 
 If a part is missing, check `BepInEx\LogOutput.log` for `Stats UI loaded.` and any warnings or errors. A warning names a part of the HUD that the mod could not find; the other parts keep working.
 
