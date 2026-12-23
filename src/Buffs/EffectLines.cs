@@ -49,15 +49,16 @@ namespace StatsUI
             public When When;
         }
 
-        // True when the line is a penalty: it takes a stat or a gain, or it adds to a loss. A smaller loss is no
-        // penalty, and the end of a buff into another buff is neither.
+        // True when the line is a penalty: it takes a stat or a gain, or it adds to a loss or to the action time. A
+        // smaller loss is no penalty, and the end of a buff into another buff is neither.
         public static bool IsBad(Line line)
         {
             switch (line.Kind)
             {
                 case Kind.EndBuff: return false;
                 case Kind.Loss:
-                case Kind.NaturalLoss: return line.Amount > 0;
+                case Kind.NaturalLoss:
+                case Kind.InteractSpeed: return line.Amount > 0;
                 default: return line.Amount < 0;
             }
         }
@@ -265,13 +266,17 @@ namespace StatsUI
                 case Kind.Loss: return (I18nTexts.Fill(text("lineLoss"), ("stat", stat)), Percent(line.Amount));
                 case Kind.NaturalGain: return (I18nTexts.Fill(text("lineNaturalGain"), ("stat", stat)), Percent(line.Amount));
                 case Kind.NaturalLoss: return (I18nTexts.Fill(text("lineNaturalLoss"), ("stat", stat)), Percent(line.Amount));
-                case Kind.InteractSpeed: return (text("interactionSpeed"), Percent(line.Amount));
+                case Kind.InteractSpeed: return (text("interactionSpeed"), Percent(InteractSpeed(line.Amount)));
                 case Kind.Max: return (text(MaxTexts[line.Stat - 1]), Signed(line.Amount));
                 case Kind.Food: return (I18nTexts.Fill(text("lineFood"), ("stat", stat), ("food", foodName(line.Ref))), Percent(line.Amount));
                 case Kind.Speed: return (text("movementSpeed"), Percent(line.Amount));
                 default: return (text("lineThen"), buffName(line.Ref));
             }
         }
+
+        // The speed change of a FurnitureInteractSpeed_Ratio, which is a part of the action time: ActionComponent.PlayAction
+        // takes During x max(0.1, 1 + ratio), so -0.1 is a speed of 1 / 0.9, +11.1%.
+        private static double InteractSpeed(double timeRatio) => 1 / Math.Max(0.1, 1 + timeRatio) - 1;
 
         // A number with at most two decimals and no trailing zero.
         private static string Number(double x) => Math.Round(x, 2).ToString("0.##", CultureInfo.InvariantCulture);

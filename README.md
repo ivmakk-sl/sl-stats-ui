@@ -42,8 +42,7 @@ The Well-Fed line uses the game's threshold. Carried weight is rounded up to one
 ## Install
 
 1. Install the [BepInEx Pack for Survival Log](https://www.nexusmods.com/survivallog/mods/12) (if no other mods were installed before, start the game once so BepInEx finishes setup, then quit).
-2. Extract this mod's zip into the game folder (the folder with the game .exe). The DLL lands in `BepInEx\plugins`. Full path example:
-   `C:\Program Files (x86)\Steam\steamapps\common\Survival Log\BepInEx\plugins\StatsUI.dll`
+2. Extract this mod's zip into the game folder (the folder with the game .exe). The DLL lands in `BepInEx\plugins`. Full path example: `C:\Program Files (x86)\Steam\steamapps\common\Survival Log\BepInEx\plugins\StatsUI.dll`
 
 ## Uninstall
 
@@ -51,11 +50,11 @@ Delete `StatsUI.dll` from the `BepInEx\plugins` folder.
 
 ## Configuration
 
-To change mod settings, edit `BepInEx\config\com.ivmakk.survivallog.statsui.cfg` while the game is closed (see [CONFIG.md](CONFIG.md) for every setting). Changes apply at the next game start.
+To change mod settings, edit `BepInEx\config\com.ivmakk.survivallog.statsui.cfg` (see [CONFIG.md](CONFIG.md) for every setting). Changes apply while you play: at once in an in-game config manager, or after an edit of the file at the next save load or when you open Settings.
 
 ## Troubleshooting
 
-Tested on Survival Log 1.1.19611 (Steam build `26157732`) with BepInEx `6.0.0-be.788`.
+Tested on Survival Log 1.2.24806 (Steam build `27596300`) with BepInEx `6.0.0-be.788`.
 
 If a part is missing, check `BepInEx\LogOutput.log` for `Stats UI loaded.` and any warnings or errors. A warning names a part of the HUD that the mod could not find; the other parts keep working.
 

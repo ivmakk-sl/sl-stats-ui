@@ -1,3 +1,9 @@
+v1.1.1 - 2026-12-23
+Changed: A setting takes effect while you play, with no game restart.
+Fixed: A buff tooltip shows the marked parts of the buff text in green and red again, in place of raw tags.
+Fixed: The Well-Fed tooltip shows its interaction speed as a bonus: "+11.1%".
+Fixed: The cures in a debuff tooltip update when you pick up an item into a stack that you already carry.
+
 v1.1.0 - 2026-10-25
 Added: Debuff tooltips list the items that cure the debuff ("Cure with:") and the items that suppress it ("Suppress with:"), with each item's icon and how many you have in your backpack and home storage. Items you have none of show dimmed.
 Added: The tooltip of a suppressed debuff (for example Bleeding while Analgesia is active) shows "Suppressed by Analgesia" in place of its effect values.

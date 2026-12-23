@@ -112,7 +112,9 @@ test('the part moves with the value of the game, with no push', async (t) => {
   rows[LIFE].value = 0.5;
   rows[LIFE].barValue = '50/100';
   await postAttr(core, rows);
-  await wait(core, 30);
+  // Game 1.2.24613 rolls the number of the row to its new value (ATTR_FX_MERGE_MS 120 ms, then 360 ms in CoreUI1)), so the observer sees no text change at once: the
+  // step of the page (250 ms) moves the part.
+  await wait(core, 600);
 
   const part = partOf(core, LIFE);
   assert.equal(pct(part, '--stui-from'), 14);
