@@ -54,7 +54,7 @@ To change mod settings, edit `BepInEx\config\com.ivmakk.survivallog.statsui.cfg`
 
 ## Troubleshooting
 
-Tested on Survival Log 1.2.24613 (Steam build `27567359`) with BepInEx `6.0.0-be.788`.
+Tested on Survival Log 1.2.24806 (Steam build `27596300`) with BepInEx `6.0.0-be.788`.
 
 If a part is missing, check `BepInEx\LogOutput.log` for `Stats UI loaded.` and any warnings or errors. A warning names a part of the HUD that the mod could not find; the other parts keep working.
 
